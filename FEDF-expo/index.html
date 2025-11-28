@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Personalized Nutrition</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app">
+        <header>
+            <div class="logo-only">
+                <img src="logo.svg" alt="NutriGuide" class="logo" />
+            </div>
+            <div class="brand-center">
+                <h1 class="brand-title">NutriGuide</h1>
+                <p class="subtitle" aria-hidden="true">Your adaptive nutrition companion</p>
+            </div>
+            <div class="header-controls">
+                <button id="themeToggle" class="theme-toggle" title="Toggle theme">🌙 Theme</button>
+            </div>
+        </header>
+
+        <main>
+            <section class="card profile">
+                <div class="profile-content">
+                    <h2>📋 Your Profile</h2>
+                    <form id="profileForm">
+
+                    <!-- Personal Info -->
+                    <div class="form-section">
+                        <h3 class="section-title">Personal Information</h3>
+                        <div class="row">
+                            <label class="field-group">
+                                <span class="field-label">👤 Age</span>
+                                <input type="number" id="age" min="0" max="120" placeholder="e.g., 30" required>
+                            </label>
+                            <label class="field-group">
+                                <span class="field-label">⚧ Sex</span>
+                                <select id="sex">
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Body Metrics -->
+                    <div class="form-section">
+                        <h3 class="section-title">Body Metrics</h3>
+                        <div class="row">
+                            <label class="field-group">
+                                <span class="field-label">📏 Height (cm)</span>
+                                <input type="number" id="height" min="0" max="300" placeholder="e.g., 175" required>
+                            </label>
+                            <label class="field-group">
+                                <span class="field-label">⚖️ Weight (kg)</span>
+                                <input type="number" id="weight" min="0" max="500" placeholder="e.g., 75" required>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Lifestyle -->
+                    <div class="form-section">
+                        <h3 class="section-title">Lifestyle</h3>
+                        <div class="row">
+                            <label class="field-group">
+                                <span class="field-label">🏃 Activity Level</span>
+                                <select id="activity">
+                                    <option value="1.2">Sedentary (little/no exercise)</option>
+                                    <option value="1.375">Light (1–3 days/week)</option>
+                                    <option value="1.55">Moderate (3–5 days/week)</option>
+                                    <option value="1.725">Active (6–7 days/week)</option>
+                                    <option value="1.9">Very Active (intense daily)</option>
+                                </select>
+                            </label>
+                            <label class="field-group">
+                                <span class="field-label">🎯 Goal</span>
+                                <select id="goal">
+                                    <option value="maintain">Maintain weight</option>
+                                    <option value="lose">Lose weight</option>
+                                    <option value="gain">Gain weight/muscle</option>
+                                </select>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Dietary Preferences -->
+                    <div class="form-section">
+                        <h3 class="section-title">Dietary Preferences</h3>
+                        <label class="field-group full">
+                            <span class="field-label">🥗 Preferences (comma-separated)</span>
+                            <input id="prefs" type="text" placeholder="e.g., vegan, gluten-free, dairy-free, keto" />
+                        </label>
+                    </div>
+
+                    <div class="actions">
+                        <button type="submit" class="btn">Compute</button>
+                        <button type="button" id="saveBtn" class="btn outline">Save Profile</button>
+                        <button type="button" id="loadBtn" class="btn outline">Load Profile</button>
+                    </div>
+                    </form>
+
+                    <!-- Budget Tips Section -->
+                    <div class="budget-section">
+                        <h3 class="budget-title">💰 Budget Tips</h3>
+                        <div class="budget-list">
+                            <div class="budget-item">
+                                <span class="budget-icon">🛒</span>
+                                <p>Buy seasonal produce & frozen items for better prices</p>
+                            </div>
+                            <div class="budget-item">
+                                <span class="budget-icon">📦</span>
+                                <p>Purchase proteins in bulk: eggs, canned beans, lentils</p>
+                            </div>
+                            <div class="budget-item">
+                                <span class="budget-icon">🍚</span>
+                                <p>Stock up on grains: rice, oats, pasta for meal prep</p>
+                            </div>
+                            <div class="budget-item">
+                                <span class="budget-icon">💪</span>
+                                <p>Prioritize protein-rich budget staples: beans, peanut butter</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card results">
+                <h2>Recommendations</h2>
+                <div id="resultsArea" class="results-area">
+                    <div class="stat-grid">
+                        <div><strong>Calories</strong><div id="calories" class="large">—</div></div>
+                        <div><strong>Protein (g)</strong><div id="protein">—</div></div>
+                        <div><strong>Carbs (g)</strong><div id="carbs">—</div></div>
+                        <div><strong>Fat (g)</strong><div id="fat">—</div></div>
+                    </div>
+
+                    <div class="macro-bars">
+                        <div class="bar-row"><label>Protein</label><div class="bar"><div id="barProtein" class="fill" style="width:0%"></div></div></div>
+                        <div class="bar-row"><label>Carbs</label><div class="bar"><div id="barCarbs" class="fill" style="width:0%"></div></div></div>
+                        <div class="bar-row"><label>Fat</label><div class="bar"><div id="barFat" class="fill" style="width:0%"></div></div></div>
+                    </div>
+
+                    <div class="meal-plan">
+                        <h3>Sample meal ideas</h3>
+                        <ul id="meals"></ul>
+                    </div>
+
+                    <div class="budget-meals">
+                        <h3>💰 Budget-Friendly Meals</h3>
+                        <ul id="budgetMeals"></ul>
+                    </div>
+
+                    <div class="adaptive">
+                        <h3>Adaptive Guidance</h3>
+                        <ul id="tips"></ul>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer></footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
